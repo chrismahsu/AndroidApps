@@ -1,0 +1,325 @@
+id,name
+1,retrieve running apps
+10,disable your screen lock
+100,delete apps
+101,add voicemail
+102,modify your contacts
+103,read your text messages (SMS or MMS)
+104,read call log
+105,receive text messages (SMS)
+106,read frame buffer
+107,receive text messages (MMS)
+108,send SMS messages
+109,edit your text messages (SMS or MMS)
+11,control vibration
+110,directly call any phone numbers
+111,write call log
+112,reroute outgoing calls
+113,modify phone state
+114,erase USB storage
+115,record what you type and actions you take
+116,read sync statistics
+117,modify global animation speed
+118,modify your own contact card
+119,Send download notifications.
+12,view network connections
+120,capture video output
+121,delete all app cache data
+122,transmit infrared
+123,allow Bluetooth pairing by Application
+124,Interact with update and recovery system
+125,set time
+126,set time zone
+127,delete other apps' data
+128,modify secure system settings
+129,choose widgets
+13,run at startup
+130,Access keyguard secure storage
+131,bind to a wallpaper
+132,enable or disable app components
+133,force stop other apps
+134,status bar
+135,modify app ops statistics
+136,limit number of running processes
+137,set preferred apps
+138,add words to user-defined dictionary
+139,access all TV channel/program information
+14,record audio
+140,Access email provider data
+141,Read email attachments
+142,Access all system downloads
+143,read subscribed feeds
+144,add or remove a device admin
+145,bind to an accessibility service
+146,access external storage of all users
+147,get current app info
+148,control system backup and restore
+149,write subscribed feeds
+15,approximate location (network-based)
+150,capture audio output
+151,capture secure video output
+152,access SurfaceFlinger
+153,press keys and control buttons
+154,listen for observations on network conditions
+155,Hotword detection
+156,manage activity stacks
+157,manage voice keyphrases
+158,reset system to factory defaults
+159,force device reboot
+16,add or remove accounts
+160,partial shutdown
+161,prevent app switches
+162,display unauthorized windows
+163,receive text messages (WAP)
+164,make/receive SIP calls
+165,stop running apps
+166,interact with a device admin
+167,invoke the carrier-provided configuration app
+168,configure Wifi displays
+169,Control displaying and hiding keyguard
+17,take pictures and videos
+170,Audio Routing
+171,Whitelist bluetooth device access.
+172,monitor and control all app launching
+173,send SMS-received broadcast
+174,retrieve screen content
+175,Manage media projection sessions
+176,manage network policy
+177,start a task from recents
+178,change/intercept network settings and traffic
+179,make app always run
+18,close other apps
+180,view configured accounts
+181,use any media decoder for playback
+182,provide an in-call user experience
+183,read voicemail
+184,write voicemails
+185,send respond-via-message events
+186,MMS Wakeup
+187,YouTube
+188,read your social stream
+189,write to your social stream
+19,pair with Bluetooth devices
+190,retrieve app ops statistics
+191,send WAP-PUSH-received broadcast
+192,implement MTP protocol
+193,test hardware
+194,access all Google services
+195,access other Google services
+196,Google Spreadsheets
+197,Google Docs
+198,read precise phone states
+199,read cell broadcast messages
+2,view Wi-Fi connections
+20,change network connectivity
+200,Google mail
+201,manage preferences and permissions for USB devices
+202,modify network usage accounting
+203,Provide a trust agent.
+204,score networks
+205,reset display timeout
+206,Send broadcasts to Google Play.
+207,Read Google settings
+208,Modify Google settings
+209,Advanced download manager functions.
+21,use accounts on the device
+210,read historical network usage
+211,modify the Google services map
+212,access to passwords for Google accounts
+213,YouTube usernames
+214,select Gmail or Google Mail branding
+215,Exchanges messages and receives sync notifications from Google servers.
+216,Send heartbeat to Google Talk server
+217,Broadcast XMPP messages to apps.
+218,Preload results
+219,Permission to write Sound Search matches
+22,connect and disconnect from Wi-Fi
+220,contacts data in Google accounts
+221,discourage automatic device updates
+222,start any activity
+223,connect and disconnect from WiMAX
+224,Read install sessions
+225,read instant messages
+226,write instant messages
+227,Change WiMAX state
+228,record audio
+229,bind to a print service
+23,change your audio settings
+230,take pictures and videos
+231,access watched TV program information
+232,precise location (GPS and network-based)
+233,bind to a text service
+234,access checkin properties
+235,bind to a voice interactor
+236,read phone status and identity
+237,control location update notifications
+238,interact with in-call screen
+239,bind to an input method
+24,access Bluetooth settings
+240,directly call phone numbers
+241,bind to NFC service
+242,send Linux signals to apps
+243,force background apps to close
+244,force app to close
+245,move app resources
+246,copy content
+247,find accounts on the device
+248,read/write to resources owned by diag
+249,read your contacts
+25,manage document storage
+250,access DRM certificates
+251,access notifications
+252,interact with telephony services
+253,bind to a widget service
+254,bind to a TV input
+255,Broadcast the call type/duration information
+256,disable transmit indicator LED when camera is in use
+257,Reserve space in the download cache
+258,Launch trust agent settings menu.
+259,manage trusted credentials
+26,read Google service configuration
+260,modify parental controls
+261,Receive Android Beam transfer status
+262,verify packages
+263,directly start CDMA device setup
+264,Register to handle the broadcasted call type/duration information
+265,receive Bluetooth messages (MAP)
+266,receive emergency broadcasts
+267,remove DRM certificates
+268,access serial ports
+269,view Wi-Fi connections
+27,Google Play license check
+270,access InputFlinger
+271,access Bluetooth MAP data
+272,manage app tokens
+273,bind to a dream service
+274,permanently disable device
+275,run in factory test mode
+276,change pointer speed
+277,grant or revoke permissions
+278,read sensitive log data
+279,control Wifi displays
+28,read phone status and identity
+280,start print service configuration activities
+281,Google Maps
+282,approximate location (network-based)
+283,AdSense
+284,AdWords
+285,Google App Engine
+286,Blogger
+287,Google Calendar
+288,Dodgeball
+289,Google Finance
+29,read phone status and identity
+290,Google Base
+291,Google Voice
+292,Google Groups
+293,Google Health
+294,iGoogle accounts
+295,JotSpot
+296,Knol
+297,Picasa Web Albums
+298,Google mobile apps
+299,Google News
+3,read the contents of your USB storage
+30,SmartcardServicePermission label
+300,Google Notebook
+301,Orkut
+302,Google Book Search
+303,Google Webmaster Tools
+304,Google Voice Search
+305,Personalized Speech Recognition
+306,Google Talk
+307,Google Wi-Fi
+308,access content providers externally
+309,get information on internal storage
+31,read battery statistics
+310,create internal storage
+311,destroy internal storage
+312,mount/unmount internal storage
+313,rename internal storage
+314,modify your contacts
+315,change background data usage setting
+316,freeze screen
+317,bind to a condition provider service
+318,read your text messages (SMS or MMS)
+319,receive text messages (SMS)
+32,draw over other apps
+320,edit your text messages (SMS or MMS)
+321,confirm a full backup or restore operation
+322,change keyboard layout
+323,filter events
+324,modify phone state
+33,modify system settings
+34,send sticky broadcast
+35,allow Wi-Fi Multicast reception
+36,change system display settings
+37,precise location (GPS and network-based)
+38,find accounts on the device
+39,find accounts on the device
+4,modify or delete the contents of your USB storage
+40,download files without notification
+41,act as the AccountManagerService
+42,read sensitive log data
+43,read Home settings and shortcuts
+44,install shortcuts
+45,read your contacts
+46,modify battery statistics
+47,access USB storage filesystem
+48,set an alarm
+49,reorder running apps
+5,read the contents of your USB storage
+50,permission to install a location provider
+51,change screen orientation
+52,control Near Field Communication
+53,Modify Google service configuration
+54,expand/collapse status bar
+55,read the contents of your USB storage
+56,modify or delete the contents of your USB storage
+57,control flashlight
+58,adjust your wallpaper size
+59,set wallpaper
+6,modify or delete the contents of your USB storage
+60,delete other apps' caches
+61,uninstall shortcuts
+62,create accounts and set passwords
+63,full license to interact across users
+64,measure app storage space
+65,run the application's scheduled background work
+66,change/intercept network settings and traffic
+67,directly install apps
+68,power device on or off
+69,send package removed broadcast
+7,receive data from Internet
+70,access extra location provider commands
+71,retrieve details of running apps
+72,body sensors (like heart rate monitors)
+73,interact across users
+74,read terms you added to the dictionary
+75,update component usage statistics
+76,read your own contact card
+77,Access download manager.
+78,mock location sources for testing
+79,modify/delete internal media storage contents
+8,full network access
+80,add or modify calendar events and send email to guests without owners' knowledge
+81,read calendar events plus confidential information
+82,Broadcast data messages to apps.
+83,disable or modify status bar
+84,control media playback and metadata access
+85,read sync settings
+86,toggle sync on and off
+87,directly call phone numbers
+88,access the cache filesystem
+89,write Home settings and shortcuts
+9,prevent device from sleeping
+90,bind to a VPN service
+91,retrieve running apps
+92,enable app debugging
+93,manage users
+94,read your Web bookmarks and history
+95,write web bookmarks and history
+96,retrieve system internal state
+97,read TV channel/program information
+98,write TV channel/program information
+99,bind to a notification listener service
