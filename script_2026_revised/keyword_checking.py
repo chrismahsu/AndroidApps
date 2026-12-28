@@ -5,7 +5,7 @@ import pandas as pd
 # ==============================================================================
 # CONFIGURATION
 # ==============================================================================
-BASE_DIR = r"D:\fds\202627\codes"
+BASE_DIR = r"XXX"
 
 PARQUET_2023 = "english_apps_2023.parquet"
 PARQUET_2026 = "english_apps_2026.parquet"
