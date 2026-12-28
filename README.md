@@ -46,3 +46,8 @@ It also includes the statistics of number of apps requesting each permission.
 ### Raw_Dataset.zip
 A set of labeled permission requests, grouped by permission ID. 
 1 means permission request is justified, 0 means not justified, 5 (if exists) means uncertain.
+
+The files inside the dataset_2026 folder are the ones collected similarly in 2026 (i.e., still search-based), while the ones inside the dataset_2026_matched also contain the apps retrieved through direct-lookup of app_llink returned in 2023 (but omitted by the 2026 search results).
+
+### Folder script_2026_revised
+The folder contain scripts that perform the analyses in a submitting paper.
