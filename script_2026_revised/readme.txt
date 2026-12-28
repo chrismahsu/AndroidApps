@@ -6,6 +6,10 @@ The "Matched Dataset" used in the analyses was then created on-the-fly by only k
 To save space on GitHub by removing duplications, the 2026all dataset was not uploaded. 
 Instead, the 2026 search result (dataset_2026) and the ones obtained through direct-lookup (dataset_2026_matched) were uploaded.
 
+app_description_analysis.py and database statistics
+TABLE 1. Summary of datasets
+TABLE 2. Summary of collected apps
+
 app_description_analysis.py
 TABLE 3. Collected app snapshots and longitudinal cohorts (2023 - 2026)
 TABLE 5. Overall description and thematic changes with fractional category standardization
