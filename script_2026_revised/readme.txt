@@ -41,3 +41,12 @@ TABLE 17. Association between newly mentioning AI and adding audio or camera per
 
 app_desc_to_parquet.py
 the script to retrieve only English description apps from the database-exported csv file to perform all the analyses.
+
+perm_lookup.csv
+ID -> permission name
+
+perm_types.csv
+ID -> permission protection type
+
+category_mapping.csv
+headerless two-column category mapping from ID to category name
