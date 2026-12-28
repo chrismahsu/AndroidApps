@@ -19,10 +19,12 @@ TABLE 11. Prevalence of Common Permission Requests Across App Categories in the 
 TABLE 12. Category-Specific Patterns in Location and Network Permission Requests in the 2026 Search-Retrieved Collection
 
 permission_analysis_multitier.py
-TABLE 13. Permission requests in search-retrieved snapshots across protection levels: observed and category-standardized differences
 TABLE 14. Permission footprints and longitudinal changes across app cohorts by protection level
 TABLE 15. Selected category-level changes in unique permission counts
 TABLE 16. Individual permissions with the largest changes in snapshot prevalence
+
+permission_analysis_multitier.py and ai_permission_category_adjusted.py
+TABLE 13. Permission requests in search-retrieved snapshots across protection levels: observed and category-standardized differences
 
 ai_permission_joint_transitions.py and ai_permission_faded_comparison.py
 TABLE 17. Association between newly mentioning AI and adding audio or camera permissions among Search Survivors and Direct-Lookup Faded apps (2023 - 2026)
