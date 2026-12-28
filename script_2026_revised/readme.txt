@@ -40,4 +40,4 @@ ai_permission_joint_transitions.py and ai_permission_faded_comparison.py
 TABLE 17. Association between newly mentioning AI and adding audio or camera permissions among Search Survivors and Direct-Lookup Faded apps (2023 - 2026)
 
 app_desc_to_parquet.py
-the script to retrieve only English description apps from the database to perform all the analyses.
+the script to retrieve only English description apps from the database-exported csv file to perform all the analyses.
