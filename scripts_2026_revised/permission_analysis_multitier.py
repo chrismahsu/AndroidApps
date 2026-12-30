@@ -782,7 +782,6 @@ def main() -> None:
     cohorts = {
         "Survivor": ids_a & ids_b,                  # n = 54,959
         "Faded": (ids_a & ids_all) - ids_b,         # n = 51,300
-        #"Not_retrievable": ids_a - ids_all,         # n = 107,156
         "Not_retrievable": ids_a - ids_r26_all,     # n = 107,025
     }
 
