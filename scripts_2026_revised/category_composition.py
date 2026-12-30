@@ -38,6 +38,9 @@ ROOT = Path(__file__).resolve().parent
 OUT_DIR = ROOT / "category_composition_results"
 
 FILES = {
+    "r23_all": "all_app_links_2023.parquet",
+    "r26_search": "all_app_links_2026_search.parquet",  #
+    "r26_direct": "all_app_links_2026_direct.parquet",  #
     "y1_apps": "english_apps_2023.parquet",
     "y1_cats": "app_cat_2023.csv",
     "y2_search_apps": "english_apps_2026.parquet",
@@ -248,6 +251,8 @@ def main():
     y1 = read_apps("y1_apps")
     y2s = read_apps("y2_search_apps")
     y2a = read_apps("y2_all_apps")
+    r23_all = read_apps("r23_all")
+    r26_all = read_apps("r26_search") | read_apps("r26_direct")
 
     if not y2s.issubset(y2a):
         raise ValueError(
@@ -272,8 +277,10 @@ def main():
     # 3. Partition longitudinal cohorts and save cohort size audit table
     survivor = y1 & y2s
     faded = (y1 - y2s) & y2a
-    not_retrievable = y1 - y2a
-    new_2026 = y2s - y1
+    #not_retrievable = y1 - y2a
+    not_retrievable = y1 - r26_all
+    new_2026 = y2s - r23_all
+    localized_search = (y2s - y1) & r23_all
 
     cohorts = {
         "search_2023": (y1, c1),
@@ -300,7 +307,8 @@ def main():
     print("\nCOHORT SIZES\n", sizes.to_string(index=False))
     print(
         "[INFO] Reference English-cohort counts: Survivors 54,959; "
-        "Faded 51,300; Not retrievable 107,156; New 2026 122,823.\n"
+        "Faded 51,300; Not retrievable 107,156; True New 2026 122,735 "
+        f"(plus {len(localized_search):,} localized 2023 apps in 2026 search).\n"
     )
 
     # 4. Compute fractional category distributions & Total Variation Distance (TVD)

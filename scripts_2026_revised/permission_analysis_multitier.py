@@ -15,7 +15,7 @@ Inputs expected in the working directory:
 Run:
     python -u permission_analysis_multitier_v2.py
 
-Outputs 12 CSV tables in `permission_analysis_multitier_results_2/`.
+Outputs 12 CSV tables in `permission_analysis_multitier_results/`.
 """
 
 from __future__ import annotations
@@ -38,10 +38,13 @@ warnings.filterwarnings("ignore")
 # 1. CONFIGURATION & PROTECTION-LEVEL DEFINITIONS
 # ==============================================================================
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "permission_analysis_multitier_results_2"
+OUT = ROOT / "permission_analysis_multitier_results"
 CACHE = OUT / "permission_cache"
 
 PATHS = {
+    "r23_all": ROOT / "all_app_links_2023.parquet",
+    "r26_search": ROOT / "all_app_links_2026_search.parquet",
+    "r26_direct": ROOT / "all_app_links_2026_direct.parquet",
     "y1_apps": ROOT / "english_apps_2023.parquet",
     "y1_perms": ROOT / "app_perm_2023.csv",
     "y1_cats": ROOT / "app_cat_2023.csv",
@@ -754,6 +757,9 @@ def main() -> None:
     all26 = cache_snapshot(
         PATHS["y2_all_apps"], PATHS["y2_all_perms"], lookup, tier_name_sets
     )
+    ids_r23 = set(
+        pd.read_parquet(PATHS["r23_all"])["app_link"].dropna().astype(str).unique()
+    )
 
     # 3. Clean category memberships (highest category ID = N/A)
     catfiles = [PATHS[k] for k in ("y1_cats", "y2_search_cats", "y2_all_cats")]
@@ -769,15 +775,41 @@ def main() -> None:
     ids_a = set(a.app_link)
     ids_b = set(b.app_link)
     ids_all = set(all26.app_link)
+    ids_r26_all = (
+        set(pd.read_parquet(PATHS["r26_search"])["app_link"].dropna().astype(str))
+        | set(pd.read_parquet(PATHS["r26_direct"])["app_link"].dropna().astype(str))
+    )
     cohorts = {
-        "Survivor": ids_a & ids_b,
-        "Faded": (ids_a & ids_all) - ids_b,
-        "Not_retrievable": ids_a - ids_all,
+        "Survivor": ids_a & ids_b,                  # n = 54,959
+        "Faded": (ids_a & ids_all) - ids_b,         # n = 51,300
+        #"Not_retrievable": ids_a - ids_all,         # n = 107,156
+        "Not_retrievable": ids_a - ids_r26_all,     # n = 107,025
     }
+
+    true_new_2026 = ids_b - ids_r23                         # n = 122,735
+    localized_search = (ids_b - ids_a) & ids_r23            # n = 88
+    localized_direct = (ids_all - ids_b - ids_a) & ids_r23  # n = 105
+    unmatched_direct = (ids_all - ids_b - ids_a) - ids_r23  # n = 40
+
     save(
         [{"cohort": k, "n_apps": len(v)} for k, v in cohorts.items()]
-        + [{"cohort": "New_2026", "n_apps": len(ids_b - ids_a)}],
+        + [
+            {"cohort": "New_2026", "n_apps": len(true_new_2026)},
+            {"cohort": "Localized_to_EN_Search", "n_apps": len(localized_search)},
+            {"cohort": "Localized_to_EN_DirectLookup", "n_apps": len(localized_direct)},
+            {"cohort": "Unmatched_DirectLookup", "n_apps": len(unmatched_direct)},
+        ],
         "cohort_counts.csv",
+    )
+
+    # Export summary stats for True New 2026 (n = 122,735) for Table 14 Panel A
+    new26 = b[b.app_link.isin(true_new_2026)].reset_index(drop=True)
+    save(
+        [
+            {"cohort": "New_2026", "metric": col, **mean_summary(new26[col].to_numpy(float), "y2026")}
+            for col in AGGREGATE_METRICS
+        ],
+        "results_1b_new2026_summary.csv",
     )
 
     # 5. Overall snapshot comparisons across all protection tiers
