@@ -50,3 +50,9 @@ ID -> permission protection type
 
 category_mapping.csv
 headerless two-column category mapping from ID to category name
+
+all_app_links_2023.parquet, all_app_links_2026_search.parquet, all_app_links_2026_direct.parquet
+Files containing the app_link retrieved from the database file for 2023 search results, 2026 search results, and 2026 direct lookup results (notice that the direct lookup result also contains 40 apps that have actually new app_link and hence no match from 2023 and are ignored in the analyses).
+
+dataset_and_cohort_summary.xlsx
+gives a detailed breakdown of the composition of the datasets.
