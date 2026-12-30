@@ -25,6 +25,9 @@ warnings.filterwarnings("ignore")
 # 1. CONFIGURATION & KEYWORD DICTIONARIES
 # ==============================================================================
 PATHS = {
+    "r23_all": "all_app_links_2023.parquet",       # Complete unfiltered 2023 app_links
+    "r26_search": "all_app_links_2026_search.parquet",  # 
+    "r26_direct": "all_app_links_2026_direct.parquet",  # 
     "y1_apps": "english_apps_2023.parquet",
     "y1_cats": "app_cat_2023.csv",
     "y2_search_apps": "english_apps_2026.parquet",
@@ -134,6 +137,10 @@ def load_and_prepare_data():
     df_y1 = pd.read_parquet(PATHS["y1_apps"]).drop_duplicates("app_link")
     df_y2_s = pd.read_parquet(PATHS["y2_search_apps"]).drop_duplicates("app_link")
     df_y2_all = pd.read_parquet(PATHS["y2_all_apps"]).drop_duplicates("app_link")
+    ids_r23 = set(pd.read_parquet(PATHS["r23_all"])["app_link"].dropna().astype(str).unique())
+    r26_s = set(pd.read_parquet(PATHS["r26_search"])["app_link"].dropna().astype(str))
+    r26_d = set(pd.read_parquet(PATHS["r26_direct"])["app_link"].dropna().astype(str))
+    ids_r26_all = r26_s | r26_d
 
     cat_y1 = pd.read_csv(PATHS["y1_cats"])
     cat_y2_s = pd.read_csv(PATHS["y2_search_cats"])
@@ -164,7 +171,7 @@ def load_and_prepare_data():
         "y2_search": attach_categories(df_y2_s, cat_y2_s),
         "y2_all": attach_categories(df_y2_all, cat_y2_all),
     }
-    return df_y1, df_y2_s, df_y2_all, cats_map, uncategorized_id
+    return df_y1, df_y2_s, df_y2_all, ids_r23, ids_r26_all, cats_map, uncategorized_id
 
 
 # ==============================================================================
@@ -522,7 +529,7 @@ def run():
     rng = np.random.default_rng(SEED)
 
     # 1. Load data
-    a, b, all26, raw_cats, na_id = load_and_prepare_data()
+    a, b, all26, ids_r23, ids_r26_all, raw_cats, na_id = load_and_prepare_data()
 
     # 2. Extract text features
     print("[STEP 2/4] Extracting lexical and thematic text features...")
@@ -550,13 +557,26 @@ def run():
     ids_all = set(all26.app_link)
 
     cohorts = {
-        "Survivor": ids_a & ids_b,                  # Present in 2023 and 2026 search
-        "Faded": (ids_a & ids_all) - ids_b,         # Present in 2023, missed by 2026 search, recovered via direct lookup
-        "Not_retrievable": ids_a - ids_all,         # Present in 2023, unavailable in 2026
+        "Survivor": ids_a & ids_b,                  # n = 54,959
+        "Faded": (ids_a & ids_all) - ids_b,         # n = 51,300
+        "Not_retrievable": ids_a - ids_r26_all,     # n = 107,025 (excludes 131 switched to non-EN)
     }
+    switched_to_non_en = (ids_a - ids_all) & ids_r26_all
+
+    true_new_2026 = ids_b - ids_r23                         # n = 122,735
+    localized_search = (ids_b - ids_a) & ids_r23            # n = 88
+    localized_direct = (ids_all - ids_b - ids_a) & ids_r23  # n = 105
+    unmatched_direct = (ids_all - ids_b - ids_a) - ids_r23  # n = 40
+
     save(
         [{"cohort": k, "n_apps": len(v)} for k, v in cohorts.items()]
-        + [{"cohort": "New_2026", "n_apps": len(ids_b - ids_a)}],
+        + [
+            {"cohort": "New_2026", "n_apps": len(true_new_2026)},
+            {"cohort": "Localized_to_EN_Search", "n_apps": len(localized_search)},
+            {"cohort": "Localized_to_EN_DirectLookup", "n_apps": len(localized_direct)},
+            {"cohort": "Unmatched_DirectLookup", "n_apps": len(unmatched_direct)},
+            {"cohort": "Switched_EN_to_NonEN_2026", "n_apps": len(switched_to_non_en)},
+        ],
         "cohort_counts.csv",
     )
 
@@ -568,7 +588,12 @@ def run():
     s26 = b[b.app_link.isin(cohorts["Survivor"])]
     f23 = a[a.app_link.isin(cohorts["Faded"])]
     f26 = all26[all26.app_link.isin(cohorts["Faded"])]
-
+    new26 = b[b.app_link.isin(true_new_2026)]
+    save(
+        [{"cohort": "New_2026", "metric": m, **describe(new26[m], "y2026")} for m in metrics],
+        "cpl_results_1b_new2026_summary.csv",
+    )
+    
     longitudinal = [
         {"cohort": cohort, **paired(x, y, m, rng)}
         for cohort, x, y in [("Survivor", s23, s26), ("Faded", f23, f26)]
