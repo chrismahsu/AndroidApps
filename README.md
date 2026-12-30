@@ -48,7 +48,7 @@ A set of labeled permission requests, grouped by permission ID.
 1 means permission request is justified, 0 means not justified, 5 (if exists) means uncertain.
 
 ### Folders dataset_2026 and dataset_2026_matched
-The files inside the dataset_2026 folder are the ones collected similarly in 2026 (i.e., still search-based), while the ones inside the dataset_2026_matched contain the apps retrieved through direct-lookup of app_llink returned in 2023 (but omitted by the 2026 search results).
+The files inside the dataset_2026 folder are the ones collected similarly in 2026 (i.e., still search-based), while the ones inside the dataset_2026_directlookup contain the apps retrieved through direct-lookup of app_link returned in 2023 (but omitted by the 2026 search results). Notice that the files also included 40 apps that actually have the link changed in 2026 so that there is no matching in 2023, and are ignored in the analyses).
 
 ### Folder script_2026_revised
 The folder contain scripts that perform the analyses in a submitting paper.
